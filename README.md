@@ -12,7 +12,7 @@ Built as plain HTML, CSS and JavaScript — no build step, no framework, easy to
 | Home | `index.html` | Hero, what I do, selected work, about, contact |
 | Portfolio | `portfolio.html` | Experience, skills, education and certifications (from LinkedIn) |
 | Tools | `tools.html` | "Coming Soon" landing page for future developer tools |
-| Games | `games.html` | Battleship, linking to [raamsuhaas/battleship2](https://github.com/raamsuhaas/battleship2) |
+| Play | `games.html` | Battleship — playable in an embedded frame, with a link to [raamsuhaas/battleship2](https://github.com/raamsuhaas/battleship2) |
 
 ## Preview locally
 
@@ -22,8 +22,9 @@ From the project root:
 python3 -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). You can also open `index.html`
-directly in a browser.
+Then open [http://localhost:8000](http://localhost:8000). The embedded game auto-sizes its
+iframe, which requires HTTP; opening the site with `file://` still works but the game frame
+falls back to a fixed height.
 
 ## Deploy
 
@@ -45,10 +46,16 @@ For GitHub Pages:
 ├── games.html
 ├── assets/
 │   ├── css/site.css      # design system and page styles
-│   ├── js/site.js        # navigation, reveal-on-scroll, console animation
+│   ├── js/site.js        # navigation, reveal-on-scroll, console animation, iframe sizing
 │   └── img/
 │       ├── favicon.svg
 │       └── profile.jpg   # portrait
+├── play/
+│   └── battleship/       # vendored game embedded on the Play page
+│       ├── index.html
+│       ├── styles.css
+│       ├── game.js
+│       └── README.md
 └── Profile.pdf           # LinkedIn export (ignored by git — source only)
 ```
 
@@ -60,6 +67,14 @@ For GitHub Pages:
 - **Links** to LinkedIn and GitHub are in the footer and contact panel of each page.
 - **Theme** tokens (colors, fonts, spacing) are all defined at the top of
   `assets/css/site.css`.
+
+## Embedded game
+
+The Play page loads Battleship from [`play/battleship/`](./play/battleship/) inside an
+iframe, so the site header and navigation stay available. The files are vendored from
+[raamsuhaas/battleship2](https://github.com/raamsuhaas/battleship2); see
+[`play/battleship/README.md`](./play/battleship/README.md) for update steps. `site.js`
+observes the game document and resizes the iframe to fit its content.
 
 ## Notes
 

@@ -75,6 +75,37 @@
     showNext(0);
   }
 
+  /* Auto-size embedded games to their content */
+  document.querySelectorAll("iframe[data-auto-height]").forEach(function (frame) {
+    var sync = function () {
+      try {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.documentElement) return;
+        var height = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+        if (height > 200) frame.style.height = height + "px";
+      } catch (err) {
+        /* Cross-origin or file:// — keep the CSS fallback height. */
+      }
+    };
+
+    frame.addEventListener("load", function () {
+      sync();
+      try {
+        var doc = frame.contentDocument;
+        if (doc && "ResizeObserver" in window) {
+          var observer = new ResizeObserver(sync);
+          observer.observe(doc.documentElement);
+          if (doc.body) observer.observe(doc.body);
+        }
+      } catch (err) {
+        /* Ignore inaccessible documents. */
+      }
+      window.setTimeout(sync, 400);
+    });
+
+    window.addEventListener("resize", sync);
+  });
+
   /* Footer year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
