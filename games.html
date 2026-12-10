@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games — Ram Suhas Parvathaneni</title>
+  <meta name="description" content="Play Battleship — a browser-based naval combat game against a hunt-and-target AI with three difficulty levels. Built with vanilla HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Games — Ram Suhas Parvathaneni">
+  <meta property="og:description" content="Browser-based Battleship with a smart computer opponent, built with vanilla JavaScript.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ram Suhas Parvathaneni — home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-text">
+          <span class="brand-name">Ram Suhas Parvathaneni</span>
+          <span class="brand-tag">Software Engineer</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="tools.html">Tools</a>
+        <a href="games.html" aria-current="page">Play</a>
+        <a class="nav-cta btn btn--ghost btn--small" href="mailto:ramparvathaneni1@gmail.com">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <span aria-current="page">Games</span>
+        </nav>
+        <span class="eyebrow" style="margin-top: 24px;">Games</span>
+        <h1>A little <span class="grad-text">play</span> in the stack.</h1>
+        <p class="lead">
+          Things I build for the sheer fun of it. First up: a browser-based Battleship
+          that thinks a few moves ahead.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-labelledby="battleship-title">
+      <div class="container">
+        <article class="game-card reveal">
+          <div class="game-content">
+            <span class="eyebrow">Game 01</span>
+            <h2 id="battleship-title">Battleship</h2>
+            <p>
+              Command a fleet against a computer opponent. Place your ships, trade salvos,
+              and out-hunt an AI that gets sharper with every difficulty level.
+            </p>
+
+            <ul class="game-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                Classic 10×10 grid with a five-ship fleet
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                Click-to-place deployment with rotation, randomization and live previews
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                Easy, Normal and Hard hunt-and-target AI
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                Animated hit and miss markers, fleet status and victory/defeat stats
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                Synthesized sound effects, keyboard support and reduced-motion support
+              </li>
+            </ul>
+
+            <div class="tag-list" style="margin-top: 24px;">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">No dependencies</span>
+            </div>
+
+            <div class="btn-row game-actions">
+              <a class="btn btn--primary" href="https://github.com/raamsuhaas/battleship2" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                View on GitHub
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/raamsuhaas/battleship2#readme" target="_blank" rel="noopener noreferrer">
+                Read the README
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="game-visual" aria-hidden="true">
+            <div class="game-board">
+              <span></span><span></span><span class="miss"></span><span></span><span></span><span></span><span></span><span class="miss"></span><span></span><span></span>
+              <span></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span></span><span></span><span></span><span></span><span class="miss"></span>
+              <span class="miss"></span><span></span><span></span><span></span><span class="miss"></span><span></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span></span>
+              <span></span><span></span><span class="miss"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span class="ship"></span><span></span><span class="ship"></span><span></span><span class="miss"></span><span></span><span class="miss"></span><span></span><span></span>
+              <span></span><span class="ship"></span><span></span><span class="ship"></span><span></span><span></span><span></span><span></span><span class="ship"></span><span class="ship"></span>
+              <span class="miss"></span><span class="ship"></span><span></span><span class="hit"></span><span></span><span></span><span class="miss"></span><span></span><span></span><span></span>
+              <span></span><span class="ship"></span><span></span><span></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span></span><span class="miss"></span><span></span>
+              <span></span><span></span><span></span><span class="miss"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span class="miss"></span><span></span><span></span><span></span><span></span><span class="miss"></span><span></span><span></span><span class="ship"></span><span class="ship"></span>
+            </div>
+            <span class="board-caption">10 × 10 · five ships · one opponent</span>
+          </div>
+        </article>
+
+        <div class="game-details">
+          <div class="detail-panel reveal">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 14 8-14 8V4Z"/></svg>
+              Run it locally
+            </h3>
+            <p class="muted" style="font-size: 14px; margin-bottom: 14px;">
+              No build step, no dependencies. Clone the repository and open the game:
+            </p>
+            <pre class="codeblock"><span class="c"># clone the repo</span>
+<span class="cmd">git clone</span> https://github.com/raamsuhaas/battleship2.git
+<span class="cmd">cd</span> battleship2
+<span class="c"># then open index.html, or serve the folder</span>
+<span class="cmd">python3</span> -m http.server 8000</pre>
+          </div>
+
+          <div class="detail-panel reveal reveal-delay-1">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg>
+              Under the hood
+            </h3>
+            <p class="muted" style="font-size: 14px; margin-bottom: 14px;">
+              One self-contained page of vanilla JavaScript, with a hunt-and-target AI that
+              alternates between searching the grid and finishing off wounded ships.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Vanilla JS</span>
+              <span class="tag">Web Audio</span>
+              <span class="tag">Responsive</span>
+              <span class="tag">Accessible</span>
+              <span class="tag">Reduced motion</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="soon-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          The arcade has one cabinet for now — more games will follow.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Ram Suhas Parvathaneni — home">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span class="brand-text">
+              <span class="brand-name">Ram Suhas Parvathaneni</span>
+              <span class="brand-tag">Software Engineer</span>
+            </span>
+          </a>
+          <p>Software engineer building customer-centric enterprise solutions across insurance, fintech and e-commerce.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="tools.html">Tools</a></li>
+            <li><a href="games.html">Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <ul>
+            <li>
+              <a href="mailto:ramparvathaneni1@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Email
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/ram-parvathaneni/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.2 8h4.6v14.8H.2V8Zm7.6 0h4.4v2h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.48 3.05 5.48 7.02v8.14h-4.6V15.3c0-1.79-.03-4.1-2.5-4.1-2.5 0-2.88 1.95-2.88 3.97v7.63H7.8V8Z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/raamsuhaas" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Ram Suhas Parvathaneni. All rights reserved.</span>
+        <span>NY/NJ Metro <span class="dot-sep">·</span> Built from scratch with HTML, CSS &amp; JS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
