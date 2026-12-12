@@ -9,27 +9,11 @@
   <meta property="og:title" content="Tools — Ram Suhas Parvathaneni">
   <meta property="og:description" content="Small, sharp developer utilities are in the lab. Coming soon.">
   <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var root = document.documentElement;
-      try {
-        var theme = localStorage.getItem("ram-theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        root.setAttribute("data-theme", theme);
-        var size = localStorage.getItem("ram-font-size");
-        root.setAttribute("data-font-size", size === "sm" || size === "lg" ? size : "md");
-      } catch (err) {
-        root.setAttribute("data-theme", "dark");
-        root.setAttribute("data-font-size", "md");
-      }
-    })();
-  </script>
+  <script src="assets/js/prepaint.js"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
@@ -84,12 +68,12 @@
   <main id="main">
     <section class="coming-hero">
       <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb" style="justify-content: center;">
+        <nav class="crumbs u-center" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
           <span class="sep">/</span>
           <span aria-current="page">Tools</span>
         </nav>
-        <div style="margin-top: 26px;">
+        <div class="u-mt-26">
           <span class="eyebrow">The lab</span>
         </div>
         <h1>Coming <span class="grad-text">Soon</span></h1>
@@ -117,7 +101,7 @@
           </div>
         </div>
 
-        <div class="btn-row" style="justify-content: center; margin-top: 32px;">
+        <div class="btn-row u-center u-mt-32">
           <a class="btn btn--primary" href="mailto:ramparvathaneni1@gmail.com?subject=Tools%20%E2%80%94%20keep%20me%20posted">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             Get notified

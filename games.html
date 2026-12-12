@@ -9,27 +9,11 @@
   <meta property="og:title" content="Games — Ram Suhas Parvathaneni">
   <meta property="og:description" content="Browser-based Battleship with a smart computer opponent, built with vanilla JavaScript.">
   <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var root = document.documentElement;
-      try {
-        var theme = localStorage.getItem("ram-theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        root.setAttribute("data-theme", theme);
-        var size = localStorage.getItem("ram-font-size");
-        root.setAttribute("data-font-size", size === "sm" || size === "lg" ? size : "md");
-      } catch (err) {
-        root.setAttribute("data-theme", "dark");
-        root.setAttribute("data-font-size", "md");
-      }
-    })();
-  </script>
+  <script src="assets/js/prepaint.js"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
@@ -89,7 +73,7 @@
           <span class="sep">/</span>
           <span aria-current="page">Games</span>
         </nav>
-        <span class="eyebrow" style="margin-top: 24px;">Games</span>
+        <span class="eyebrow u-mt-24">Games</span>
         <h1>A little <span class="grad-text">play</span> in the stack.</h1>
       </div>
     </section>
@@ -128,7 +112,7 @@
               </li>
             </ul>
 
-            <div class="tag-list" style="margin-top: 24px;">
+            <div class="tag-list u-mt-24">
               <span class="tag">HTML</span>
               <span class="tag">CSS</span>
               <span class="tag">JavaScript</span>
@@ -199,7 +183,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 14 8-14 8V4Z"/></svg>
               Run it locally
             </h3>
-            <p class="muted" style="font-size: 14px; margin-bottom: 14px;">
+            <p class="muted u-note">
               No build step, no dependencies. Clone the repository and open the game:
             </p>
             <pre class="codeblock"><span class="c"># clone the repo</span>
@@ -214,7 +198,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg>
               Under the hood
             </h3>
-            <p class="muted" style="font-size: 14px; margin-bottom: 14px;">
+            <p class="muted u-note">
               One self-contained page of vanilla JavaScript, with a hunt-and-target AI that
               alternates between searching the grid and finishing off wounded ships.
             </p>

@@ -26,15 +26,53 @@ Then open [http://localhost:8000](http://localhost:8000). The embedded game auto
 iframe, which requires HTTP; opening the site with `file://` still works but the game frame
 falls back to a fixed height.
 
-## Deploy
+## Deploy (GitHub Pages + custom domain)
 
-The site is fully static, so it works on GitHub Pages, Netlify, Vercel or any static host.
+The site is live at **https://ramsuhas.com**, served by GitHub Pages from this repository.
 
-For GitHub Pages:
+- `CNAME` pins the custom domain to `ramsuhas.com`.
+- `.nojekyll` disables Jekyll so `_headers` and other underscore paths are published as-is.
+- `404.html` is used automatically for unknown paths.
 
-1. Push this folder to a repository.
-2. In **Settings → Pages**, choose the branch and the repository root as the folder.
-3. Optionally add a `CNAME` file for a custom domain.
+To move to another static host, upload the repository contents as-is. Netlify and
+Cloudflare Pages additionally apply `_headers`.
+
+### DNS records (GoDaddy)
+
+Point the apex domain at GitHub Pages and redirect `www`:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `raamsuhaas.github.io` |
+
+Remove any GoDaddy forwarding, parking or "Website Builder" records first. TLS is issued
+automatically once DNS resolves; keep **Enforce HTTPS** enabled in the repository's Pages
+settings.
+
+## Security
+
+- **No third-party requests.** Fonts are self-hosted in `assets/fonts/`; there are no CDN,
+  analytics or tracker calls.
+- **Strict Content Security Policy** on every page via `<meta>`: `default-src 'self'`, no
+  inline scripts or styles, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`,
+  `upgrade-insecure-requests`. Scripts live in `assets/js/`, and the pre-paint theme script
+  is a separate file (`prepaint.js`) so no inline code is needed.
+- **Referrer policy** `strict-origin-when-cross-origin`.
+- **External links** use `rel="noopener noreferrer"`.
+- **No secrets in the repo.** The LinkedIn export (`Profile.pdf`) and the original photo are
+  gitignored and were never committed; only the web-optimized `profile.jpg` is published.
+- **Disclosure policy** at `/.well-known/security.txt`.
+
+### GitHub Pages limitation
+
+GitHub Pages cannot send custom HTTP response headers, so `Strict-Transport-Security`,
+`X-Frame-Options`, `X-Content-Type-Options` and `Permissions-Policy` cannot be set there.
+The [`_headers`](./_headers) file applies them automatically if the site is served by
+Netlify or Cloudflare Pages, and `upgrade-insecure-requests` keeps subresources on HTTPS.
 
 ## Structure
 
@@ -50,12 +88,18 @@ For GitHub Pages:
 │   └── img/
 │       ├── favicon.svg
 │       └── profile.jpg   # portrait
+├── assets/fonts/         # self-hosted Inter, Space Grotesk, JetBrains Mono
 ├── play/
 │   └── battleship/       # vendored game embedded on the Play page
 │       ├── index.html
 │       ├── styles.css
 │       ├── game.js
 │       └── README.md
+├── 404.html
+├── CNAME                 # ramsuhas.com
+├── _headers              # security headers for header-capable hosts
+├── robots.txt
+├── sitemap.xml
 └── Profile.pdf           # LinkedIn export (ignored by git — source only)
 ```
 
@@ -93,6 +137,6 @@ observes the game document and resizes the iframe to fit its content.
 
 ## Notes
 
-- Fonts load from Google Fonts with system fallbacks; the site still works offline.
+- Fonts are self-hosted, so the site renders identically offline and online.
 - The layout respects `prefers-reduced-motion` and is keyboard accessible.
 - `Profile.pdf` is a personal LinkedIn export and is excluded from git via `.gitignore`.

@@ -9,27 +9,11 @@
   <meta property="og:title" content="Ram Suhas Parvathaneni — Software Engineer">
   <meta property="og:description" content="Software engineer building customer-centric enterprise solutions across financial technology, life insurance and e-commerce.">
   <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var root = document.documentElement;
-      try {
-        var theme = localStorage.getItem("ram-theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        root.setAttribute("data-theme", theme);
-        var size = localStorage.getItem("ram-font-size");
-        root.setAttribute("data-font-size", size === "sm" || size === "lg" ? size : "md");
-      } catch (err) {
-        root.setAttribute("data-theme", "dark");
-        root.setAttribute("data-font-size", "md");
-      }
-    })();
-  </script>
+  <script src="assets/js/prepaint.js"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
@@ -247,7 +231,7 @@
                 mainframe systems onto AWS — orchestrated with Lambda, Step Functions and ECS,
                 and monitored with CloudWatch.
               </p>
-              <div class="tag-list" style="margin-top: 18px;">
+              <div class="tag-list u-mt-18">
                 <span class="tag">AWS</span>
                 <span class="tag">Lambda</span>
                 <span class="tag">Step Functions</span>
@@ -285,7 +269,7 @@
                 60% and lifted customer satisfaction, supporting the experience behind a
                 $3.5 billion retirement services deal.
               </p>
-              <div class="tag-list" style="margin-top: 18px;">
+              <div class="tag-list u-mt-18">
                 <span class="tag">Salesforce</span>
                 <span class="tag">LWC</span>
                 <span class="tag">Microservices</span>
@@ -324,7 +308,7 @@
                 layer that let three project teams build in parallel — with Splunk and Dynatrace
                 observability across retirement and identity services.
               </p>
-              <div class="tag-list" style="margin-top: 18px;">
+              <div class="tag-list u-mt-18">
                 <span class="tag">APIGEE</span>
                 <span class="tag">Splunk</span>
                 <span class="tag">Dynatrace</span>
@@ -345,7 +329,7 @@
         <div class="split">
           <div class="reveal">
             <span class="eyebrow">About me</span>
-            <h2 class="quote" id="about-title" style="margin-top: 18px;">
+            <h2 class="quote u-mt-18" id="about-title">
               I care about the details <em>nobody notices until they're wrong</em> — the query that stays fast, the form that makes sense, the screen that works on any device.
             </h2>
           </div>
@@ -373,7 +357,7 @@
                 Design-minded engineering, with UX/UI in the loop
               </li>
             </ul>
-            <div class="btn-row" style="margin-top: 8px;">
+            <div class="btn-row u-mt-8">
               <a class="btn btn--ghost btn--small" href="portfolio.html">More about me</a>
             </div>
           </div>
