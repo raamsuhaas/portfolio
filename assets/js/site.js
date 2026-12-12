@@ -2,6 +2,96 @@
   "use strict";
 
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+
+  /* ---------- Appearance: theme and text size ---------- */
+
+  var THEME_KEY = "ram-theme";
+  var FONT_KEY = "ram-font-size";
+  var THEME_COLORS = { dark: "#0c0807", light: "#faf5f0" };
+
+  var read = function (key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  };
+
+  var write = function (key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (err) {
+      /* Storage may be unavailable (private mode); settings still apply for this page. */
+    }
+  };
+
+  var applyTheme = function (theme, persist) {
+    root.setAttribute("data-theme", theme);
+    if (persist) write(THEME_KEY, theme);
+
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      var next = theme === "light" ? "dark" : "light";
+      button.setAttribute("aria-label", "Switch to " + next + " theme");
+      button.setAttribute("title", "Switch to " + next + " theme");
+      button.setAttribute("aria-pressed", String(theme === "light"));
+    });
+
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", THEME_COLORS[theme]);
+  };
+
+  var applyFontSize = function (size, persist) {
+    root.setAttribute("data-font-size", size);
+    if (persist) write(FONT_KEY, size);
+
+    document.querySelectorAll("[data-font-size-set]").forEach(function (button) {
+      var active = button.getAttribute("data-font-size-set") === size;
+      button.setAttribute("aria-checked", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+  };
+
+  var storedTheme = read(THEME_KEY);
+  applyTheme(storedTheme === "light" || storedTheme === "dark" ? storedTheme : root.getAttribute("data-theme") || "dark", false);
+
+  var storedFont = read(FONT_KEY);
+  applyFontSize(storedFont === "sm" || storedFont === "lg" ? storedFont : "md", false);
+
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
+    });
+  });
+
+  document.querySelectorAll("[data-font-size-set]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyFontSize(button.getAttribute("data-font-size-set"), true);
+    });
+  });
+
+  var fontSizes = ["sm", "md", "lg"];
+  document.querySelectorAll(".font-size").forEach(function (group) {
+    group.addEventListener("keydown", function (event) {
+      var key = event.key;
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowUp" && key !== "ArrowDown") return;
+      event.preventDefault();
+      var current = fontSizes.indexOf(root.getAttribute("data-font-size"));
+      if (current === -1) current = 1;
+      var step = key === "ArrowRight" || key === "ArrowDown" ? 1 : -1;
+      var next = (current + step + fontSizes.length) % fontSizes.length;
+      applyFontSize(fontSizes[next], true);
+      var active = group.querySelector('[data-font-size-set="' + fontSizes[next] + '"]');
+      if (active) active.focus();
+    });
+  });
+
+  var colorScheme = window.matchMedia("(prefers-color-scheme: light)");
+  var onSchemeChange = function (event) {
+    if (!read(THEME_KEY)) applyTheme(event.matches ? "light" : "dark", false);
+  };
+  if (colorScheme.addEventListener) colorScheme.addEventListener("change", onSchemeChange);
+  else if (colorScheme.addListener) colorScheme.addListener(onSchemeChange);
 
   /* Sticky header state */
   var header = document.querySelector(".site-header");
@@ -36,7 +126,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 820) closeNav();
+      if (window.innerWidth > 960) closeNav();
     });
   }
 

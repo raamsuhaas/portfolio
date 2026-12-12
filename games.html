@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Games — Ram Suhas Parvathaneni</title>
   <meta name="description" content="Play Battleship — a browser-based naval combat game against a hunt-and-target AI with three difficulty levels. Built with vanilla HTML, CSS and JavaScript.">
-  <meta name="theme-color" content="#07080a">
+  <meta name="theme-color" content="#0c0807">
   <meta property="og:title" content="Games — Ram Suhas Parvathaneni">
   <meta property="og:description" content="Browser-based Battleship with a smart computer opponent, built with vanilla JavaScript.">
   <meta property="og:type" content="website">
@@ -13,6 +13,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("ram-theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        root.setAttribute("data-theme", theme);
+        var size = localStorage.getItem("ram-font-size");
+        root.setAttribute("data-font-size", size === "sm" || size === "lg" ? size : "md");
+      } catch (err) {
+        root.setAttribute("data-theme", "dark");
+        root.setAttribute("data-font-size", "md");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
@@ -28,6 +45,19 @@
           <span class="brand-tag">Software Engineer</span>
         </span>
       </a>
+
+      <div class="appearance">
+        <button class="appearance-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <div class="font-size font-size--desktop" role="radiogroup" aria-label="Text size">
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="sm" aria-label="Small text" title="Small text">A</button>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-font-size-set="md" aria-label="Medium text" title="Medium text">A</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="lg" aria-label="Large text" title="Large text">A</button>
+        </div>
+      </div>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -38,6 +68,15 @@
         <a href="tools.html">Tools</a>
         <a href="games.html" aria-current="page">Play</a>
         <a class="nav-cta btn btn--ghost btn--small" href="mailto:ramparvathaneni1@gmail.com">Get in touch</a>
+
+        <div class="menu-appearance">
+          <span class="menu-label" aria-hidden="true">Text size</span>
+          <div class="font-size" role="radiogroup" aria-label="Text size">
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="sm" aria-label="Small text" title="Small text">A</button>
+            <button type="button" role="radio" aria-checked="true" tabindex="0" data-font-size-set="md" aria-label="Medium text" title="Medium text">A</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="lg" aria-label="Large text" title="Large text">A</button>
+          </div>
+        </div>
       </nav>
     </div>
   </header>

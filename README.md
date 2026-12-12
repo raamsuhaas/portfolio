@@ -68,6 +68,21 @@ For GitHub Pages:
 - **Theme** tokens (colors, fonts, spacing) are all defined at the top of
   `assets/css/site.css`.
 
+## Appearance and accessibility
+
+The header has a small accessibility cluster in the top-right corner:
+
+- **Theme switch** — toggles light and dark. The choice is saved in `localStorage`
+  (`ram-theme`). With no saved choice, the site follows the operating system preference
+  and keeps following it if the OS changes.
+- **Text size** — Small (93.75%), Medium (100%) and Large (118.75%). The choice is saved in
+  `localStorage` (`ram-font-size`). On narrow screens the control moves into the menu panel.
+
+Typography uses `rem` units, so text-size changes scale every label, heading and card.
+A tiny inline script in each page's `<head>` applies the saved theme and size before paint
+to avoid a flash of the wrong theme. Controls are keyboard operable: the theme button works
+with Enter/Space, and the text-size group supports arrow keys with a roving tabindex.
+
 ## Embedded game
 
 The Play page loads Battleship from [`play/battleship/`](./play/battleship/) inside an

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ram Suhas Parvathaneni — Software Engineer</title>
   <meta name="description" content="Ram Suhas Parvathaneni is a software engineer building customer-centric enterprise solutions in insurance, fintech and e-commerce. AWS certified, full-stack and UX/UI minded.">
-  <meta name="theme-color" content="#07080a">
+  <meta name="theme-color" content="#0c0807">
   <meta property="og:title" content="Ram Suhas Parvathaneni — Software Engineer">
   <meta property="og:description" content="Software engineer building customer-centric enterprise solutions across financial technology, life insurance and e-commerce.">
   <meta property="og:type" content="website">
@@ -13,6 +13,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("ram-theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        root.setAttribute("data-theme", theme);
+        var size = localStorage.getItem("ram-font-size");
+        root.setAttribute("data-font-size", size === "sm" || size === "lg" ? size : "md");
+      } catch (err) {
+        root.setAttribute("data-theme", "dark");
+        root.setAttribute("data-font-size", "md");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
 </head>
@@ -28,6 +45,19 @@
           <span class="brand-tag">Software Engineer</span>
         </span>
       </a>
+
+      <div class="appearance">
+        <button class="appearance-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <div class="font-size font-size--desktop" role="radiogroup" aria-label="Text size">
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="sm" aria-label="Small text" title="Small text">A</button>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-font-size-set="md" aria-label="Medium text" title="Medium text">A</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="lg" aria-label="Large text" title="Large text">A</button>
+        </div>
+      </div>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -38,6 +68,15 @@
         <a href="tools.html">Tools</a>
         <a href="games.html">Play</a>
         <a class="nav-cta btn btn--ghost btn--small" href="mailto:ramparvathaneni1@gmail.com">Get in touch</a>
+
+        <div class="menu-appearance">
+          <span class="menu-label" aria-hidden="true">Text size</span>
+          <div class="font-size" role="radiogroup" aria-label="Text size">
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="sm" aria-label="Small text" title="Small text">A</button>
+            <button type="button" role="radio" aria-checked="true" tabindex="0" data-font-size-set="md" aria-label="Medium text" title="Medium text">A</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-font-size-set="lg" aria-label="Large text" title="Large text">A</button>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -183,32 +222,39 @@
             <span class="eyebrow">Selected work</span>
             <h2 id="selected-work">Things I've built and shipped</h2>
           </div>
-          <span class="section-note">01 — 03 / more soon</span>
+          <span class="section-note">Recent professional work</span>
         </div>
 
         <div class="work-grid">
           <article class="work-card reveal">
             <div class="work-visual" aria-hidden="true">
-              <div class="mini-board">
-                <span></span><span></span><span class="miss"></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span class="miss"></span><span></span><span></span><span></span>
-                <span class="miss"></span><span></span><span></span><span></span><span></span><span class="ship"></span><span></span><span></span>
-                <span></span><span></span><span class="miss"></span><span></span><span></span><span class="ship"></span><span class="hit"></span><span></span>
-                <span></span><span class="ship"></span><span></span><span class="ship"></span><span></span><span></span><span></span><span class="miss"></span>
-                <span></span><span class="ship"></span><span></span><span class="ship"></span><span class="miss"></span><span></span><span></span><span></span>
-                <span class="miss"></span><span></span><span></span><span class="ship"></span><span></span><span></span><span class="miss"></span><span></span>
-                <span></span><span></span><span></span><span></span><span class="ship"></span><span class="ship"></span><span class="ship"></span><span></span>
+              <div class="mini-flow">
+                <div class="flow-node">Legacy mainframe <span>53M</span></div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">Data processing pipeline <span>AWS</span></div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">Cloud customer records <span>Live</span></div>
               </div>
             </div>
             <div class="work-body">
               <div class="work-kicker">
-                <span>Game</span>
-                <span class="live">Playable</span>
+                <span>Cloud migration</span>
+                <span class="live">53M records</span>
               </div>
-              <h3>Battleship</h3>
-              <p>A browser-based Battleship game against a hunt-and-target AI with three difficulty levels. Vanilla JavaScript, zero dependencies.</p>
-              <a class="work-link" href="games.html">
-                Play the game
+              <h3>Mainframe to cloud migration</h3>
+              <p>
+                A data processing system that moved 53 million customer records from legacy
+                mainframe systems onto AWS — orchestrated with Lambda, Step Functions and ECS,
+                and monitored with CloudWatch.
+              </p>
+              <div class="tag-list" style="margin-top: 18px;">
+                <span class="tag">AWS</span>
+                <span class="tag">Lambda</span>
+                <span class="tag">Step Functions</span>
+                <span class="tag">ECS</span>
+              </div>
+              <a class="work-link" href="portfolio.html#experience">
+                Read more in my experience
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
             </div>
@@ -216,24 +262,37 @@
 
           <article class="work-card reveal reveal-delay-1">
             <div class="work-visual" aria-hidden="true">
-              <div class="mini-terminal">
-                <div class="mini-terminal-bar"><span></span><span></span><span></span></div>
-                <div class="mini-terminal-body">
-                  <div><span class="cmd">$</span> ls tools/</div>
-                  <div class="dim"># nothing here yet</div>
-                  <div><span class="cmd">$</span> coming-soon --watch <span class="cursor"></span></div>
+              <div class="mini-meter">
+                <div class="meter-row">
+                  <div class="meter-label"><span>Form processing</span><span>Before</span></div>
+                  <div class="meter-track"><div class="meter-fill meter-fill--before"></div></div>
                 </div>
+                <div class="meter-row">
+                  <div class="meter-label"><span>After integration</span><span>−60%</span></div>
+                  <div class="meter-track"><div class="meter-fill"></div></div>
+                </div>
+                <div class="meter-note">Salesforce LWC + microservices</div>
               </div>
             </div>
             <div class="work-body">
               <div class="work-kicker">
-                <span>Lab</span>
-                <span>Coming soon</span>
+                <span>Integration</span>
+                <span class="live">−60% time</span>
               </div>
-              <h3>Tools</h3>
-              <p>Small, sharp utilities for developers. The lab is open — the first tools are on the way.</p>
-              <a class="work-link" href="tools.html">
-                Peek at the lab
+              <h3>Salesforce form automation</h3>
+              <p>
+                Lightning Web Components backed by microservices cut form processing time by
+                60% and lifted customer satisfaction, supporting the experience behind a
+                $3.5 billion retirement services deal.
+              </p>
+              <div class="tag-list" style="margin-top: 18px;">
+                <span class="tag">Salesforce</span>
+                <span class="tag">LWC</span>
+                <span class="tag">Microservices</span>
+                <span class="tag">REST APIs</span>
+              </div>
+              <a class="work-link" href="portfolio.html#experience">
+                Read more in my experience
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
             </div>
@@ -241,21 +300,38 @@
 
           <article class="work-card reveal reveal-delay-2">
             <div class="work-visual" aria-hidden="true">
-              <div class="mini-timeline">
-                <div class="mini-timeline-row">Experience <span>→</span></div>
-                <div class="mini-timeline-row">Skills <span>→</span></div>
-                <div class="mini-timeline-row">Certifications <span>→</span></div>
+              <div class="mini-api">
+                <div class="api-gateway">
+                  <span class="api-dot"></span>
+                  APIGEE gateway
+                </div>
+                <div class="api-consumers">
+                  <div class="api-consumer">Retirement</div>
+                  <div class="api-consumer">Identity</div>
+                  <div class="api-consumer">Downstream</div>
+                </div>
+                <div class="api-status">3 teams · 95%+ coverage</div>
               </div>
             </div>
             <div class="work-body">
               <div class="work-kicker">
-                <span>Profile</span>
-                <span class="live">Live</span>
+                <span>Platform</span>
+                <span class="live">3 teams</span>
               </div>
-              <h3>Portfolio</h3>
-              <p>The full picture — experience, skills and certifications, built from my LinkedIn profile.</p>
-              <a class="work-link" href="portfolio.html">
-                Explore my background
+              <h3>Customer domain platform</h3>
+              <p>
+                Customer domain data models, reusable standards and an APIGEE API management
+                layer that let three project teams build in parallel — with Splunk and Dynatrace
+                observability across retirement and identity services.
+              </p>
+              <div class="tag-list" style="margin-top: 18px;">
+                <span class="tag">APIGEE</span>
+                <span class="tag">Splunk</span>
+                <span class="tag">Dynatrace</span>
+                <span class="tag">CI/CD</span>
+              </div>
+              <a class="work-link" href="portfolio.html#experience">
+                Read more in my experience
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
             </div>
