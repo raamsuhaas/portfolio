@@ -58,9 +58,12 @@ settings.
 - **No third-party requests.** Fonts are self-hosted in `assets/fonts/`; there are no CDN,
   analytics or tracker calls.
 - **Strict Content Security Policy** on every page via `<meta>`: `default-src 'self'`, no
-  inline scripts or styles, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`,
-  `upgrade-insecure-requests`. Scripts live in `assets/js/`, and the pre-paint theme script
-  is a separate file (`prepaint.js`) so no inline code is needed.
+  inline scripts or styles, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`.
+  Scripts live in `assets/js/`, and the pre-paint theme script is a separate file
+  (`prepaint.js`) so no inline code is needed. `upgrade-insecure-requests` is intentionally
+  omitted: GitHub Pages serves plain HTTP until a domain certificate is issued, and the
+  directive would make every asset request fail during that window. HTTPS is enforced at the
+  host instead, and `_headers` adds HSTS on hosts that support response headers.
 - **Referrer policy** `strict-origin-when-cross-origin`.
 - **External links** use `rel="noopener noreferrer"`.
 - **No secrets in the repo.** The LinkedIn export (`Profile.pdf`) and the original photo are
