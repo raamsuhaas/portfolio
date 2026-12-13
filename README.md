@@ -28,11 +28,17 @@ falls back to a fixed height.
 
 ## Deploy (GitHub Pages + custom domain)
 
-The site is live at **https://ramsuhas.com**, served by GitHub Pages from this repository.
+**Live:** https://ramsuhas.com (HTTPS enforced, Let's Encrypt certificate, auto-renewing)
+
+Served by GitHub Pages from `main`:
 
 - `CNAME` pins the custom domain to `ramsuhas.com`.
 - `.nojekyll` disables Jekyll so `_headers` and other underscore paths are published as-is.
 - `404.html` is used automatically for unknown paths.
+- **Enforce HTTPS** is enabled, and `http://` plus `https://www.` both 301 to the apex.
+- The domain is **verified** for the account (`_github-pages-challenge-raamsuhaas` TXT record),
+  which prevents anyone else from claiming `ramsuhas.com` on GitHub Pages. Keep that TXT
+  record in DNS so the verification stays in place.
 
 To move to another static host, upload the repository contents as-is. Netlify and
 Cloudflare Pages additionally apply `_headers`.
